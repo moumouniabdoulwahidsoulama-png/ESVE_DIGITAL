@@ -1,0 +1,1067 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ESVE Digital — Solutions Numériques</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --or:      #D4A017;
+      --or-clair:#FFD95A;
+      --sombre:  #0A0A0F;
+      --sombre2: #12121A;
+      --sombre3: #1C1C28;
+      --texte:   #E8E8F0;
+      --gris:    #8888A0;
+      --blanc:   #FFFFFF;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Syne', sans-serif;
+      background: var(--sombre);
+      color: var(--texte);
+      overflow-x: hidden;
+    }
+
+    /* ── GRILLE ANIMÉE EN FOND ── */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(212,160,23,.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(212,160,23,.04) 1px, transparent 1px);
+      background-size: 60px 60px;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* ── NAVBAR ── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 18px 48px;
+      background: rgba(10,10,15,.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(212,160,23,.15);
+    }
+
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+    }
+
+    .nav-logo-badge {
+      width: 38px; height: 38px;
+      background: var(--or);
+      border-radius: 8px;
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'Space Mono', monospace;
+      font-weight: 700;
+      font-size: 13px;
+      color: var(--sombre);
+    }
+
+    .nav-logo-text {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--blanc);
+      letter-spacing: .5px;
+    }
+
+    .nav-logo-text span { color: var(--or); }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 32px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: var(--gris);
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: .5px;
+      transition: color .2s;
+    }
+
+    .nav-links a:hover { color: var(--or); }
+
+    .nav-actions {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .btn-outline {
+      padding: 9px 20px;
+      border: 1.5px solid var(--or);
+      color: var(--or);
+      background: transparent;
+      border-radius: 6px;
+      font-family: 'Syne', sans-serif;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      transition: all .2s;
+    }
+
+    .btn-outline:hover {
+      background: var(--or);
+      color: var(--sombre);
+    }
+
+    .btn-primary {
+      padding: 9px 20px;
+      background: var(--or);
+      color: var(--sombre);
+      border: none;
+      border-radius: 6px;
+      font-family: 'Syne', sans-serif;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      transition: all .2s;
+    }
+
+    .btn-primary:hover {
+      background: var(--or-clair);
+      transform: translateY(-1px);
+    }
+
+    /* ── HERO ── */
+    .hero {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 120px 24px 80px;
+      overflow: hidden;
+    }
+
+    .hero-glow {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -60%);
+      width: 700px;
+      height: 700px;
+      background: radial-gradient(circle, rgba(212,160,23,.12) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(212,160,23,.1);
+      border: 1px solid rgba(212,160,23,.3);
+      border-radius: 99px;
+      padding: 6px 16px;
+      font-family: 'Space Mono', monospace;
+      font-size: 11px;
+      color: var(--or);
+      letter-spacing: 1px;
+      margin-bottom: 32px;
+      animation: fadeUp .8s ease both;
+    }
+
+    .hero-badge::before {
+      content: '';
+      width: 6px; height: 6px;
+      background: var(--or);
+      border-radius: 50%;
+      animation: pulse 2s infinite;
+    }
+
+    .hero h1 {
+      font-size: clamp(42px, 7vw, 88px);
+      font-weight: 800;
+      line-height: 1.0;
+      letter-spacing: -2px;
+      margin-bottom: 24px;
+      animation: fadeUp .8s .1s ease both;
+    }
+
+    .hero h1 .accent {
+      color: var(--or);
+      display: block;
+    }
+
+    .hero p {
+      max-width: 560px;
+      margin: 0 auto 40px;
+      font-size: 18px;
+      color: var(--gris);
+      line-height: 1.7;
+      animation: fadeUp .8s .2s ease both;
+    }
+
+    .hero-ctas {
+      display: flex;
+      gap: 16px;
+      justify-content: center;
+      flex-wrap: wrap;
+      animation: fadeUp .8s .3s ease both;
+    }
+
+    .btn-hero {
+      padding: 14px 32px;
+      background: var(--or);
+      color: var(--sombre);
+      border: none;
+      border-radius: 8px;
+      font-family: 'Syne', sans-serif;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      transition: all .25s;
+    }
+
+    .btn-hero:hover {
+      background: var(--or-clair);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 30px rgba(212,160,23,.3);
+    }
+
+    .btn-hero-ghost {
+      padding: 14px 32px;
+      background: transparent;
+      color: var(--texte);
+      border: 1.5px solid rgba(255,255,255,.15);
+      border-radius: 8px;
+      font-family: 'Syne', sans-serif;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      transition: all .25s;
+    }
+
+    .btn-hero-ghost:hover {
+      border-color: var(--or);
+      color: var(--or);
+    }
+
+    /* ── STATS ── */
+    .stats {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      justify-content: center;
+      gap: 0;
+      margin: 0 auto;
+      max-width: 800px;
+      border: 1px solid rgba(212,160,23,.15);
+      border-radius: 16px;
+      overflow: hidden;
+      background: var(--sombre2);
+      animation: fadeUp .8s .4s ease both;
+      margin-top: 64px;
+    }
+
+    .stat {
+      flex: 1;
+      padding: 28px 24px;
+      text-align: center;
+      border-right: 1px solid rgba(212,160,23,.1);
+    }
+
+    .stat:last-child { border-right: none; }
+
+    .stat-num {
+      font-size: 32px;
+      font-weight: 800;
+      color: var(--or);
+      font-family: 'Space Mono', monospace;
+    }
+
+    .stat-label {
+      font-size: 12px;
+      color: var(--gris);
+      margin-top: 4px;
+      letter-spacing: .5px;
+    }
+
+    /* ── SECTIONS COMMUNES ── */
+    section {
+      position: relative;
+      z-index: 1;
+      padding: 100px 48px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .section-tag {
+      font-family: 'Space Mono', monospace;
+      font-size: 11px;
+      color: var(--or);
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 16px;
+    }
+
+    .section-title {
+      font-size: clamp(28px, 4vw, 48px);
+      font-weight: 800;
+      line-height: 1.1;
+      letter-spacing: -1px;
+      margin-bottom: 16px;
+    }
+
+    .section-subtitle {
+      font-size: 17px;
+      color: var(--gris);
+      max-width: 540px;
+      line-height: 1.7;
+      margin-bottom: 56px;
+    }
+
+    /* ── SERVICES GESTION ── */
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 24px;
+    }
+
+    .service-card {
+      background: var(--sombre2);
+      border: 1px solid rgba(212,160,23,.1);
+      border-radius: 16px;
+      padding: 32px;
+      transition: all .3s;
+      cursor: default;
+    }
+
+    .service-card:hover {
+      border-color: rgba(212,160,23,.4);
+      transform: translateY(-4px);
+      box-shadow: 0 20px 60px rgba(0,0,0,.4);
+    }
+
+    .card-icon {
+      width: 52px; height: 52px;
+      background: rgba(212,160,23,.1);
+      border: 1px solid rgba(212,160,23,.2);
+      border-radius: 12px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 24px;
+      margin-bottom: 20px;
+    }
+
+    .card-title {
+      font-size: 18px;
+      font-weight: 700;
+      margin-bottom: 10px;
+      color: var(--blanc);
+    }
+
+    .card-desc {
+      font-size: 14px;
+      color: var(--gris);
+      line-height: 1.7;
+    }
+
+    .card-tag {
+      display: inline-block;
+      margin-top: 16px;
+      padding: 4px 10px;
+      background: rgba(212,160,23,.08);
+      border: 1px solid rgba(212,160,23,.2);
+      border-radius: 99px;
+      font-size: 11px;
+      color: var(--or);
+      font-family: 'Space Mono', monospace;
+    }
+
+    /* ── SERVICES CRÉATION DIGITALE ── */
+    .creation-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+    }
+
+    .creation-card {
+      background: var(--sombre3);
+      border: 1px solid rgba(255,255,255,.05);
+      border-radius: 12px;
+      padding: 28px;
+      transition: all .3s;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .creation-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 2px;
+      background: var(--or);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform .3s;
+    }
+
+    .creation-card:hover::before { transform: scaleX(1); }
+
+    .creation-card:hover {
+      border-color: rgba(212,160,23,.2);
+      transform: translateY(-3px);
+    }
+
+    .creation-num {
+      font-family: 'Space Mono', monospace;
+      font-size: 11px;
+      color: rgba(212,160,23,.4);
+      margin-bottom: 16px;
+    }
+
+    .creation-title {
+      font-size: 17px;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .creation-desc {
+      font-size: 13px;
+      color: var(--gris);
+      line-height: 1.7;
+    }
+
+    /* ── LIENS INTER-SITES ── */
+    .links-section {
+      background: var(--sombre2);
+      border-top: 1px solid rgba(212,160,23,.1);
+      border-bottom: 1px solid rgba(212,160,23,.1);
+    }
+
+    .links-section > div {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 80px 48px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 32px;
+    }
+
+    .link-card {
+      border: 1px solid rgba(212,160,23,.15);
+      border-radius: 20px;
+      padding: 40px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      text-decoration: none;
+      transition: all .3s;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .link-card::after {
+      content: '→';
+      position: absolute;
+      top: 24px; right: 24px;
+      font-size: 20px;
+      color: var(--or);
+      opacity: 0;
+      transform: translateX(-8px);
+      transition: all .3s;
+    }
+
+    .link-card:hover::after {
+      opacity: 1;
+      transform: translateX(0);
+    }
+
+    .link-card:hover {
+      border-color: var(--or);
+      background: rgba(212,160,23,.05);
+      transform: translateY(-3px);
+    }
+
+    .link-card-tag {
+      font-family: 'Space Mono', monospace;
+      font-size: 10px;
+      color: var(--or);
+      letter-spacing: 2px;
+    }
+
+    .link-card-title {
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--blanc);
+    }
+
+    .link-card-desc {
+      font-size: 14px;
+      color: var(--gris);
+      line-height: 1.7;
+    }
+
+    /* ── DEVIS ── */
+    .devis-wrapper {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 64px;
+      align-items: start;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-bottom: 20px;
+    }
+
+    label {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--gris);
+      letter-spacing: .5px;
+    }
+
+    input, select, textarea {
+      background: var(--sombre3);
+      border: 1px solid rgba(255,255,255,.08);
+      border-radius: 8px;
+      padding: 12px 16px;
+      color: var(--texte);
+      font-family: 'Syne', sans-serif;
+      font-size: 14px;
+      transition: border-color .2s;
+      outline: none;
+      width: 100%;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      border-color: var(--or);
+    }
+
+    select option { background: var(--sombre2); }
+
+    textarea { resize: vertical; min-height: 120px; }
+
+    .btn-submit {
+      width: 100%;
+      padding: 14px;
+      background: var(--or);
+      color: var(--sombre);
+      border: none;
+      border-radius: 8px;
+      font-family: 'Syne', sans-serif;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all .2s;
+      margin-top: 8px;
+    }
+
+    .btn-submit:hover {
+      background: var(--or-clair);
+      transform: translateY(-1px);
+    }
+
+    .contact-info {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .contact-item {
+      display: flex;
+      gap: 16px;
+      align-items: flex-start;
+    }
+
+    .contact-icon {
+      width: 44px; height: 44px;
+      min-width: 44px;
+      background: rgba(212,160,23,.1);
+      border: 1px solid rgba(212,160,23,.2);
+      border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 18px;
+    }
+
+    .contact-item-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--gris);
+      letter-spacing: .5px;
+      margin-bottom: 4px;
+    }
+
+    .contact-item-val {
+      font-size: 15px;
+      color: var(--texte);
+      font-weight: 600;
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      border-top: 1px solid rgba(212,160,23,.1);
+      padding: 48px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 24px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .footer-brand {
+      font-size: 14px;
+      color: var(--gris);
+    }
+
+    .footer-brand strong { color: var(--or); }
+
+    .footer-links {
+      display: flex;
+      gap: 24px;
+      list-style: none;
+    }
+
+    .footer-links a {
+      font-size: 13px;
+      color: var(--gris);
+      text-decoration: none;
+      transition: color .2s;
+    }
+
+    .footer-links a:hover { color: var(--or); }
+
+    /* ── ANIMATIONS ── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50%       { opacity: .3; }
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 768px) {
+      nav { padding: 16px 20px; }
+      .nav-links { display: none; }
+      section { padding: 60px 20px; }
+      .links-section > div { grid-template-columns: 1fr; padding: 60px 20px; }
+      .devis-wrapper { grid-template-columns: 1fr; }
+      footer { padding: 32px 20px; flex-direction: column; text-align: center; }
+      .stats { flex-direction: column; }
+      .stat { border-right: none; border-bottom: 1px solid rgba(212,160,23,.1); }
+      .stat:last-child { border-bottom: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ── NAVBAR ── -->
+  <nav>
+    <a href="#" class="nav-logo">
+      <div class="nav-logo-badge">ESVE</div>
+      <span class="nav-logo-text">Digital<span> Solutions</span></span>
+    </a>
+
+    <ul class="nav-links">
+      <li><a href="#gestion">Gestion</a></li>
+      <li><a href="#creation">Création</a></li>
+      <li><a href="#devis">Devis</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+
+    <div class="nav-actions">
+      <a href="https://moumouniabdoulwahidsoulama-png.github.io/ESVE-Site-Web/index.html"
+         target="_blank" class="btn-primary">
+        🏗️ Site Web ESVE
+      </a>
+    </div>
+  </nav>
+
+  <!-- ── HERO ── -->
+  <div class="hero">
+    <div class="hero-glow"></div>
+    <div style="position:relative; z-index:1;">
+      <div class="hero-badge">ESVE DIGITAL — BURKINA FASO</div>
+
+      <h1>
+        Vos projets digitaux
+        <span class="accent">réalisés ici.</span>
+      </h1>
+
+      <p>
+        Facturation, gestion, sites web, applications mobiles —
+        ESVE Digital accompagne les entreprises dans leur transformation numérique.
+      </p>
+
+      <div class="hero-ctas">
+        <a href="#devis" class="btn-hero">Demander un devis gratuit</a>
+        <a href="#gestion" class="btn-hero-ghost">Découvrir nos services</a>
+      </div>
+
+      <div class="stats">
+        <div class="stat">
+          <div class="stat-num">3</div>
+          <div class="stat-label">Plateformes digitales</div>
+        </div>
+        <div class="stat">
+          <div class="stat-num">100%</div>
+          <div class="stat-label">Sur mesure</div>
+        </div>
+        <div class="stat">
+          <div class="stat-num">+10</div>
+          <div class="stat-label">Partenaires</div>
+        </div>
+        <div class="stat">
+          <div class="stat-num">24/7</div>
+          <div class="stat-label">Support disponible</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── SERVICES GESTION ── -->
+  <section id="gestion">
+    <div class="section-tag">// SERVICES DE GESTION</div>
+    <h2 class="section-title">Gérez votre activité<br>sans effort</h2>
+    <p class="section-subtitle">
+      Des outils puissants pour gérer vos factures, bons de commande
+      et suivre vos clients en temps réel.
+    </p>
+
+    <div class="services-grid">
+      <div class="service-card">
+        <div class="card-icon">🧾</div>
+        <div class="card-title">Facturation électronique</div>
+        <div class="card-desc">
+          Créez et envoyez vos factures et proformas en quelques secondes.
+          Calcul automatique des taxes (TVA, BIC, Retenue), génération PDF professionnelle.
+        </div>
+        <span class="card-tag">FACTURE / PROFORMA</span>
+      </div>
+
+      <div class="service-card">
+        <div class="card-icon">📦</div>
+        <div class="card-title">Gestion des bons de commande</div>
+        <div class="card-desc">
+          Créez vos bons de commande fournisseurs avec termes de livraison, délais DDP
+          et suivi complet du statut de chaque commande.
+        </div>
+        <span class="card-tag">BON DE COMMANDE</span>
+      </div>
+
+      <div class="service-card">
+        <div class="card-icon">👁️</div>
+        <div class="card-title">Suivi des commandes en ligne</div>
+        <div class="card-desc">
+          Vos clients accèdent à leur espace personnel pour suivre
+          l'état de leurs commandes et télécharger leurs documents.
+        </div>
+        <span class="card-tag">ESPACE CLIENT</span>
+      </div>
+
+      <div class="service-card">
+        <div class="card-icon">📊</div>
+        <div class="card-title">Tableau de bord & statistiques</div>
+        <div class="card-desc">
+          Vue globale de votre activité : chiffre d'affaires, factures en attente,
+          bons de commande en cours — tout en un coup d'œil.
+        </div>
+        <span class="card-tag">DASHBOARD</span>
+      </div>
+
+      <div class="service-card">
+        <div class="card-icon">💬</div>
+        <div class="card-title">Demande de devis en ligne</div>
+        <div class="card-desc">
+          Vos clients soumettent leurs besoins directement via le formulaire.
+          Recevez les demandes et répondez rapidement avec une proforma.
+        </div>
+        <span class="card-tag">DEVIS RAPIDE</span>
+      </div>
+
+      <div class="service-card">
+        <div class="card-icon">🗂️</div>
+        <div class="card-title">Catalogue produits & services</div>
+        <div class="card-desc">
+          Gérez votre catalogue de pièces, équipements et services.
+          Associez directement les références à vos lignes de facturation.
+        </div>
+        <span class="card-tag">CATALOGUE</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── SERVICES CRÉATION DIGITALE ── -->
+  <section id="creation" style="background:var(--sombre2); max-width:100%; padding:100px 0;">
+    <div style="max-width:1200px; margin:0 auto; padding:0 48px;">
+      <div class="section-tag">// CRÉATION DIGITALE</div>
+      <h2 class="section-title">Nous créons votre<br>présence numérique</h2>
+      <p class="section-subtitle">
+        Sites web, applications, identité visuelle — tout ce dont votre entreprise
+        a besoin pour rayonner dans le digital.
+      </p>
+
+      <div class="creation-grid">
+        <div class="creation-card">
+          <div class="creation-num">01</div>
+          <div class="creation-title">🌐 Site Web Vitrine</div>
+          <div class="creation-desc">
+            Site professionnel multi-pages pour présenter votre entreprise,
+            vos services et attirer de nouveaux clients.
+          </div>
+        </div>
+
+        <div class="creation-card">
+          <div class="creation-num">02</div>
+          <div class="creation-title">📱 Application Mobile</div>
+          <div class="creation-desc">
+            Application Android & iOS sur mesure pour votre secteur d'activité.
+            Interface intuitive et performances optimales.
+          </div>
+        </div>
+
+        <div class="creation-card">
+          <div class="creation-num">03</div>
+          <div class="creation-title">💻 Application Web</div>
+          <div class="creation-desc">
+            Plateforme web complète avec gestion des utilisateurs, tableau de bord
+            et fonctionnalités métiers adaptées à vos besoins.
+          </div>
+        </div>
+
+        <div class="creation-card">
+          <div class="creation-num">04</div>
+          <div class="creation-title">🎨 Logo & Identité</div>
+          <div class="creation-desc">
+            Création de logo, charte graphique, carte de visite et
+            tous vos supports de communication d'entreprise.
+          </div>
+        </div>
+
+        <div class="creation-card">
+          <div class="creation-num">05</div>
+          <div class="creation-title">🖨️ Affiches & Flyers</div>
+          <div class="creation-desc">
+            Conception graphique pour vos affiches publicitaires,
+            flyers événementiels et supports print professionnels.
+          </div>
+        </div>
+
+        <div class="creation-card">
+          <div class="creation-num">06</div>
+          <div class="creation-title">🔧 Maintenance & Support</div>
+          <div class="creation-desc">
+            Suivi, mise à jour et support technique de vos applications
+            et sites web existants. Disponibilité garantie.
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── LIENS INTER-SITES ── -->
+  <div class="links-section">
+    <div>
+      <div>
+        <div class="section-tag">// NOS AUTRES ESPACES</div>
+        <h2 class="section-title" style="margin-bottom:32px;">
+          Explorez l'univers<br>ESVE complet
+        </h2>
+      </div>
+
+      <a href="https://moumouniabdoulwahidsoulama-png.github.io/ESVE-Site-Web/index.html"
+         target="_blank" class="link-card" style="background:var(--sombre3);">
+        <div class="link-card-tag">🏗️ SITE WEB</div>
+        <div class="link-card-title">ESVE — Mines & BTP</div>
+        <div class="link-card-desc">
+          Découvrez nos équipements miniers, pièces mécaniques,
+          outils d'attaque au sol et services de location.
+          Implantés au Burkina Faso depuis 2025.
+        </div>
+      </a>
+    </div>
+  </div>
+
+  <!-- ── FORMULAIRE DEVIS ── -->
+  <section id="devis">
+    <div class="section-tag">// DEMANDE DE DEVIS</div>
+    <h2 class="section-title">Parlons de votre<br>projet</h2>
+    <p class="section-subtitle">
+      Décrivez votre besoin et nous vous répondons sous 24h avec une proposition adaptée.
+    </p>
+
+    <div class="devis-wrapper">
+      <form onsubmit="handleSubmit(event)">
+        <div class="form-group">
+          <label>Nom complet *</label>
+          <input type="text" placeholder="Jean Dupont" required>
+        </div>
+
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:16px;">
+          <div class="form-group">
+            <label>Email</label>
+            <input type="email" placeholder="jean@exemple.com">
+          </div>
+          <div class="form-group">
+            <label>Téléphone *</label>
+            <input type="tel" placeholder="+226 XX XX XX XX" required>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>Entreprise</label>
+          <input type="text" placeholder="Nom de votre entreprise">
+        </div>
+
+        <div class="form-group">
+          <label>Type de service souhaité *</label>
+          <select required>
+            <option value="">Choisir un service...</option>
+            <optgroup label="Gestion Digitale">
+              <option>Facturation électronique</option>
+              <option>Gestion bons de commande</option>
+              <option>Espace client / suivi commandes</option>
+              <option>Tableau de bord & statistiques</option>
+            </optgroup>
+            <optgroup label="Création Digitale">
+              <option>Site web vitrine</option>
+              <option>Application mobile</option>
+              <option>Application web</option>
+              <option>Logo & identité visuelle</option>
+              <option>Affiches & flyers</option>
+            </optgroup>
+            <option>Autre (préciser ci-dessous)</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label>Description du projet *</label>
+          <textarea placeholder="Décrivez votre besoin, vos objectifs, votre délai..." required></textarea>
+        </div>
+
+        <button type="submit" class="btn-submit">
+          Envoyer ma demande →
+        </button>
+
+        <div id="form-msg" style="display:none; margin-top:16px; padding:12px 16px;
+             background:rgba(212,160,23,.1); border:1px solid rgba(212,160,23,.3);
+             border-radius:8px; color:var(--or); font-size:14px; text-align:center;">
+          ✅ Demande envoyée ! Nous vous contactons sous 24h.
+        </div>
+      </form>
+
+      <!-- Infos contact -->
+      <div id="contact" class="contact-info">
+        <h3 style="font-size:20px; font-weight:700; margin-bottom:8px;">
+          Contactez-nous directement
+        </h3>
+        <p style="color:var(--gris); font-size:14px; margin-bottom:24px; line-height:1.7;">
+          Notre équipe est disponible pour répondre à toutes vos questions
+          et vous accompagner dans votre projet digital.
+        </p>
+
+        <div class="contact-item">
+          <div class="contact-icon">📞</div>
+          <div>
+            <div class="contact-item-title">TÉLÉPHONE</div>
+            <div class="contact-item-val">(+226) 05 56 25 92</div>
+          </div>
+        </div>
+
+        <div class="contact-item">
+          <div class="contact-icon">✉️</div>
+          <div>
+            <div class="contact-item-title">EMAIL DIRECTION</div>
+            <div class="contact-item-val"><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="62060b100701160b0d0c2211140713170b12070f070c164c010d0f">[email&#160;protected]</a></div>
+          </div>
+        </div>
+
+        <div class="contact-item">
+          <div class="contact-icon">⚙️</div>
+          <div>
+            <div class="contact-item-title">EMAIL OPÉRATIONS</div>
+            <div class="contact-item-val"><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="a8c7d8cddac9dcc1c7c6e8dbdecdd9ddc1d8cdc5cdc6dc86cbc7c5">[email&#160;protected]</a></div>
+          </div>
+        </div>
+
+        <div class="contact-item">
+          <div class="contact-icon">📍</div>
+          <div>
+            <div class="contact-item-title">ADRESSE</div>
+            <div class="contact-item-val">Wayalghin, Secteur 42<br>Ouagadougou, Burkina Faso</div>
+          </div>
+        </div>
+
+        <div class="contact-item">
+          <div class="contact-icon">🏢</div>
+          <div>
+            <div class="contact-item-title">RCCM / IFU</div>
+            <div class="contact-item-val">
+              BF-OUA-01-2025-B13-08308<br>
+              IFU : 00272062K
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── FOOTER ── -->
+  <footer>
+    <div class="footer-brand">
+      © 2026 <strong>ESVE Digital</strong> — Ecology Smart Vision Equipement<br>
+      <span style="font-size:12px;">Tous droits réservés · Ouagadougou, Burkina Faso</span>
+    </div>
+
+    <ul class="footer-links">
+      <li><a href="https://moumouniabdoulwahidsoulama-png.github.io/ESVE-Site-Web/index.html" target="_blank">🏗️ Site Web ESVE</a></li>
+      <li><a href="#devis">Devis</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </footer>
+
+  <script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+    function handleSubmit(e) {
+      e.preventDefault();
+      document.getElementById('form-msg').style.display = 'block';
+      e.target.reset();
+      setTimeout(() => {
+        document.getElementById('form-msg').style.display = 'none';
+      }, 5000);
+    }
+
+    // Animation scroll reveal
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.style.opacity = '1';
+          entry.target.style.transform = 'translateY(0)';
+        }
+      });
+}
+      </script>
+    </body>
+</html>
